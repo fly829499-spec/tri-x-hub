@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRI-X HUB | المكتبة الشاملة لسكربتات روبلوكس</title>
+    <style>
+        :root { --primary: #00ff88; --accent: #9d00ff; --bg: #050505; --card-bg: #121212; --text: #ffffff; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; direction: rtl; }
+        
+        /* القائمة العلوية الأفقية */
+        .navbar { background: #111; padding: 15px; position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid var(--primary); display: flex; gap: 10px; overflow-x: auto; white-space: nowrap; justify-content: flex-start; }
+        .nav-item { padding: 10px 20px; background: #1a1a1a; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.3s; border: 1px solid #333; }
+        .nav-item.active, .nav-item:hover { background: var(--primary); color: #000; border-color: var(--primary); }
+
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+        .search-box { width: 100%; padding: 15px; border-radius: 10px; border: 2px solid #333; background: #000; color: #fff; font-size: 18px; margin-bottom: 25px; box-shadow: 0 0 10px rgba(0,255,136,0.1); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        
+        /* البطاقات */
+        .card { background: var(--card-bg); border-radius: 15px; padding: 20px; border: 1px solid #222; transition: 0.3s; position: relative; cursor: pointer; }
+        .card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .card h3 { margin: 0 0 10px 0; color: var(--primary); }
+        .card p { font-size: 14px; color: #888; }
+
+        /* القوائم الفرعية */
+        .sub-menu { display: none; margin-top: 15px; border-top: 1px solid #333; padding-top: 10px; }
+        .sub-menu.active { display: block; animation: fadeIn 0.3s; }
+        .sub-item { background: #1a1a1a; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; border: 1px solid #222; }
+        
+        .btn-copy { background: var(--primary); color: #000; border: none; padding: 6px 12px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .btn-copy:hover { background: var(--accent); color: #fff; }
+
+        .hidden { display: none !important; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="nav-item active" onclick="filterTab('all')">كل السكريبتات</div>
+        <div class="nav-item" onclick="filterTab('hacks')">هاكات (دلتا/كوديكس)</div>
+        <div class="nav-item" onclick="filterTab('main-games')">أهم الألعاب</div>
+        <div class="nav-item" onclick="filterTab('tools')">أدوات (طيران/ايم بوت)</div>
+    </div>
+
+    <div class="container">
+        <h1 style="text-align:center;">TRI-X HUB ⚡</h1>
+        <input type="text" id="searchInput" class="search-box" onkeyup="search()" placeholder="ابحث عن ماب، هاك، أو سكريبت...">
+
+        <div class="grid" id="mainGrid">
+            <div class="card" data-category="hacks" onclick="toggleSub('hacks-list')">
+                <h3>الهاكات - Executors</h3>
+                <p>دلتا، كوديكس، ارسيوس، سيمو، اكسينو (ايفون وأندرويد)</p>
+                <div class="sub-menu" id="hacks-list">
+                    <div class="sub-item">Delta (Android/iOS) <button class="btn-copy" onclick="copy('LINK_DELTA')">تحميل</button></div>
+                    <div class="sub-item">Codex <button class="btn-copy" onclick="copy('LINK_CODEX')">تحميل</button></div>
+                    <div class="sub-item">Arceus X <button class="btn-copy" onclick="copy('LINK_ARCEUS')">تحميل</button></div>
+                </div>
+            </div>
+
+            <div class="card" data-category="main-games" onclick="toggleSub('blox-list')">
+                <h3>Blox Fruits - بلوكس فروت</h3>
+                <p>كل السكريبتات: فلوس، سيوف، أساليب، كشف فواكه</p>
+                <div class="sub-menu" id="blox-list">
+                    <div class="sub-item">تجميع فلوس (Auto Farm) <button class="btn-copy" onclick="copy('BLOX_MONEY')">نسخ</button></div>
+                    <div class="sub-item">جميع السيوف والأساليب <button class="btn-copy" onclick="copy('BLOX_SWORDS')">نسخ</button></div>
+                    <div class="sub-item">كشف الفواكه النادرة <button class="btn-copy" onclick="copy('BLOX_ESP')">نسخ</button></div>
+                </div>
+            </div>
+
+            <div class="card" data-category="main-games" onclick="toggleSub('war-list')">
+                <h3>War Tycoon - وار تايكون</h3>
+                <p>تجميع أموال، طيارات، أسلحة، ايم بوت</p>
+                <div class="sub-menu" id="war-list">
+                    <div class="sub-item">تجميع فلوس تلقائي <button class="btn-copy" onclick="copy('WAR_MONEY')">نسخ</button></div>
+                    <div class="sub-item">فتح كل الطيارات <button class="btn-copy" onclick="copy('WAR_PLANES')">نسخ</button></div>
+                </div>
+            </div>
+
+            <div class="card" data-category="all"><h3>Brookhaven - بروك هافن</h3><button class="btn-copy" onclick="copy('BROOK')">نسخ</button></div>
+            <div class="card" data-category="all"><h3>شاليه محمد</h3><button class="btn-copy" onclick="copy('SHALIE')">نسخ</button></div>
+            <div class="card" data-category="all"><h3>Time Bomb - تايم بومب</h3><button class="btn-copy" onclick="copy('BOMB')">نسخ</button></div>
+            <div class="card" data-category="all"><h3>Meme Sea - ميمي سي</h3><button class="btn-copy" onclick="copy('MEME')">نسخ</button></div>
+            <div class="card" data-category="all"><h3>MM2 - ام ام تو</h3><button class="btn-copy" onclick="copy('MM2')">نسخ</button></div>
+            <div class="card" data-category="all"><h3>Doors - دورز</h3><button class="btn-copy" onclick="copy('DOORS')">نسخ</button></div>
+
+            <div class="card" data-category="tools"><h3>طيران + اختفاء</h3><button class="btn-copy" onclick="copy('FLY')">نسخ</button></div>
+            <div class="card" data-category="tools"><h3>ايم بوت + كشف لاعب</h3><button class="btn-copy" onclick="copy('AIM_ESP')">نسخ</button></div>
+            <div class="card" data-category="tools"><h3>إزالة اللاق - FPS</h3><button class="btn-copy" onclick="copy('LAG')">نسخ</button></div>
+            <div class="card" data-category="tools"><h3>أوامر أدمن - Admin</h3><button class="btn-copy" onclick="copy('ADMIN')">نسخ</button></div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSub(id) {
+            const menu = document.getElementById(id);
+            menu.classList.toggle('active');
+        }
+
+        function filterTab(cat) {
+            document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.card').forEach(c => {
+                if(cat === 'all' || c.getAttribute('data-category') === cat) c.classList.remove('hidden');
+                else c.classList.add('hidden');
+            });
+        }
+
+        function search() {
+            let val = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.card').forEach(c => {
+                let title = c.innerText.toLowerCase();
+                c.classList.toggle('hidden', !title.includes(val));
+            });
+        }
+
+        function copy(text) {
+            event.stopPropagation();
+            navigator.clipboard.writeText(text);
+            alert("تم النسخ بنجاح!");
+        }
+    </script>
+</body>
+</html>
